@@ -1,0 +1,20 @@
+{
+  "app": "yunlan-photo-cloud",
+  "generated_for": "clawhunt-22097 部署排障演示（纯虚构数据）",
+  "albums": [
+    { "id": 1, "name": "2026 春季团建", "photo_count": 128 },
+    { "id": 2, "name": "产品发布会现场", "photo_count": 96 },
+    { "id": 3, "name": "黑板报扫描存档", "photo_count": 42 }
+  ],
+  "photos": [
+    { "id": 101, "album_id": 1, "original_name": "group-photo-01.jpg", "storage_path": "albums/1/group-photo-01.jpg", "size_bytes": 2048000, "status": "stored" },
+    { "id": 102, "album_id": 1, "original_name": "hiking-trail-02.jpg", "storage_path": "albums/1/hiking-trail-02.jpg", "size_bytes": 3120000, "status": "stored" },
+    { "id": 103, "album_id": 2, "original_name": "keynote-stage.jpg", "storage_path": "albums/2/keynote-stage.jpg", "size_bytes": 4501000, "status": "stored" },
+    { "id": 104, "album_id": 3, "original_name": "blackboard-week1.jpg", "storage_path": "albums/3/blackboard-week1.jpg", "size_bytes": 890000, "status": "stored" }
+  ],
+  "tasks": [
+    { "id": 1, "type": "album_archive", "album_id": 1, "status": "done", "attempts": 1, "payload": { "requested_at": "2026-12-18T09:30:00+08:00" } },
+    { "id": 2, "type": "album_archive", "album_id": 2, "status": "pending", "attempts": 0, "payload": { "requested_at": "2026-12-19T15:00:00+08:00" } },
+    { "id": 3, "type": "album_archive", "album_id": 3, "status": "pending", "attempts": 0, "payload": { "requested_at": "2026-12-19T15:05:00+08:00" } }
+  ]
+}
