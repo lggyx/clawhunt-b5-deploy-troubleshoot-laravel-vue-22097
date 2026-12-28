@@ -1,45 +1,33 @@
 === 验收对象: reference-solution (reference-solution) ===
-
-=== A. 种子数据与配置自洽 ===
 PASS  A1 诊断契约三端点源码存在（health/diag/tasks 控制器 + api 路由）
 PASS  A2 种子数据 demo-data.json 合法且纯虚构（albums/photos/tasks 齐备）
 PASS  A3 迁移与种子器存在且表结构与模型对齐
 PASS  A4 .env.example 生产基线齐全（无真实凭证，凭证位为空/演示值）
 PASS  A5 DeployDiagnoser 实现诊断契约 D1–D6 的六个检查项
 PASS  A6 DiagController 输出 degraded/healthy 状态聚合
-
-=== B. 部署排障诊断契约（D1–D6 修复态断言） ===
-PASS  B1 [D1] APP_KEY 已设置为合法 64 位 base64 密钥（43 位 + =）
-PASS  B2 [D1] deploy.sh 含 APP_KEY 校验/生成阶段
-PASS  B3 [D2] 目录权限修复：storage/bootstrap/cache 775 + www-data 属主
-PASS  B4 [D3] supervisor worker 命令为真实存在的 artisan 子命令
-PASS  B5 [D3] deploy.sh 含 supervisor reread/update/restart 阶段
-PASS  B6 [D3] 演示开关 DEMO_QUEUE_WORKER_DOWN=false（worker 恢复运行）
-PASS  B7 [D4] deploy.sh 先 clear 再重建 config/route 缓存（顺序正确）
-PASS  B8 [D4] 配置缓存新鲜度自检脚本存在且断言 mtime 关系
-PASS  B9 [D5] CORS allowed_origins 显式列出前端来源，弃用 "*" 组合
-PASS  B10 [D6] nginx 反代传递 X-Forwarded-Proto
-PASS  B11 [D6] TrustProxies 已启用（bootstrap/app.php + config/app.php）
-PASS  B12 [D6] 生产日志基线：LOG_LEVEL=error 且滚动 14 天（配置 + logging.php 默认值）
-
-=== C. 前端代理/环境变量契约（F1–F3） ===
-PASS  C1 [F1] .env.production 的 VITE_API_BASE_URL 为同源 /api（无 localhost 硬编码）
-PASS  C2 [F1] 前端 API 客户端从 import.meta.env 取 baseURL，不硬编码
-PASS  C3 [F2] 前端统一错误解析：非 2xx 抛出带 code/message 的错误
-PASS  C4 [F3] vite dev 代理 /api → 本机 Laravel
-
-=== D. 部署脚本步骤与回归契约 ===
-PASS  D1 deploy.sh 完整 8 阶段：composer/key/perm/migrate/build/cache/supervisor/verify
+PASS  B 诊断引擎 [D1] 规则执行通过
+PASS  B 诊断引擎 [D2] 规则执行通过
+PASS  B 诊断引擎 [D3] 规则执行通过
+PASS  B 诊断引擎 [D4] 规则执行通过
+PASS  B 诊断引擎 [D5] 规则执行通过
+PASS  B 诊断引擎 [D6] 规则执行通过
+PASS  B 诊断引擎 [F1] 规则执行通过
+PASS  B 诊断引擎 [F2] 规则执行通过
+PASS  B 诊断引擎 [F3] 规则执行通过
+PASS  C1 deploy.sh 干跑模拟：8 阶段完整且顺序单调
+PASS  C2 deploy.sh 干跑模拟：cacheClear 阶段在 cacheBuild 之前（先 clear 后重建）
+PASS  C3 deploy.sh 干跑模拟：含 APP_KEY 校验/生成阶段（key:generate）
+PASS  C4 deploy.sh 干跑模拟：含 supervisorctl 阶段（reread/update/restart）
+PASS  C5 deploy.sh 干跑模拟：post-deploy-verify 为最后阶段
+PASS  D1 修复态无 TODO(22097) 残留（未修复标记必须清除）
 PASS  D2 deploy.sh 幂等安全：set -euo pipefail + APP_DIR 锚定
 PASS  D3 部署后回归脚本覆盖 health/diag/提交/422/CORS 五项
 PASS  D4 诊断/巡检三段取证文档存在且含复现→修复→回归
-
-=== E. 回归断言（业务代码未被破坏 + 反规避） ===
 PASS  E1 业务层完好：TaskController 状态流转/校验/统一错误体未被破坏
 PASS  E2 队列任务类完好：ArchiveAlbum 指定 archive 队列且可重试
 PASS  E3 队列配置默认 redis 且与 .env 一致（config/queue.php）
-PASS  E4 verifier 自身契约齐全：本脚本覆盖 D1–D6/F1–F3 全部诊断 id
-PASS  E5 负例自检：verifier 不依赖 PHP/Composer，纯 Node 原生模块实现
+PASS  E4 verifier 自身契约齐全：使用诊断引擎执行 D1–D6/F1–F3 全部诊断 id
+PASS  E5 负例自检：verifier 纯 Node 原生模块实现，不依赖 PHP/Composer 子进程
 PASS  E6 源码完整性：修复未误删任何业务模块
 
-=== 结果（reference-solution）：32 passed, 0 failed ===
+=== 结果（reference-solution）：30 passed, 0 failed ===

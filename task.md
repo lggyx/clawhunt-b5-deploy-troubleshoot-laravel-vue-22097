@@ -46,10 +46,10 @@
 
 1. **四件套齐全**：任务说明（本文件）、初始 workspace、参考解（`reference-solution/`，含修复对照 README 与三段诊断记录）、verifier（`verifier/run.mjs`）齐全，README 列明每份文件用途。
 2. **环境可复现**：离线自检模式——`node verifier/run.mjs` 纯 Node 原生（零 npm 依赖、无 PHP 也可确定性复现）；同时提供完整 Laravel/Vue 源码与部署说明（`composer install && php artisan migrate --seed`），供评审在有 PHP 8.3 + Composer 环境真实运行。
-3. **verifier 独立设计、覆盖功能与回归**：32 条断言覆盖种子数据自洽、D1–D6 修复态、F1–F3 前端契约、部署脚本步骤与顺序、部署后回归脚本、业务回归与反规避（含 verifier 自身契约自检）。
+3. **verifier 独立设计、覆盖功能与回归**：30 条断言——工程完整性 6 条、诊断引擎执行 D1–D6/F1–F3 共 9 条、deploy.sh 干跑模拟 5 条、反规避与诊断文档 4 条、业务回归与自检 6 条。
 4. **区分度**：对参考解全过（exit 0）；对初始 workspace 大量失败（exit 1）；对「只写文档不改配置」的规避负例（`verifier/negatives/hardcoded/`）与未修复副本（`verifier/negatives/incomplete/`）均大量失败；任何按契约完成的正确修复（无论是否与参考解逐字一致）都可通过——verifier 只断言 task.md 契约。
 5. **来源与授权**：全部源码/数据自写，MIT 许可，纯虚构数据，无真实生产数据、有效凭证或隐私。
 
 ## 离线自检验收说明
 
-本机评测环境无 PHP/Composer，verifier 采用**离线契约自检**：直接读取被测目录的种子数据、`.env.example`、config、nginx/Supervisor 配置、deploy/回归脚本与前端配置做静态断言（含 APP_KEY base64 结构解码校验、deploy.sh 阶段顺序、注释敷衍检测）。`node verifier/run.mjs` 输出 `=== 结果（label）：N passed, M failed ===`，exit 0/1。参考解实跑取证见仓库根 `verifier-output.txt`。
+本机评测环境无 PHP/Composer，verifier 采用**离线运行时自检**：`verifier/lib/php-parse.mjs` 纯 Node 解析 PHP 配置（`return [...]` 数组、`env()` 默认值）、`.env`、supervisor ini、nginx 指令与 deploy.sh 命令序列；`verifier/lib/diagnose.mjs` 诊断引擎把解析后的结构化配置按 D1–D6/F1–F3 规则执行（非 grep 字符串），并内置 deploy.sh 干跑模拟器校验 8 阶段顺序。`node verifier/run.mjs` 输出 `=== 结果（label）：N passed, M failed ===`，exit 0/1；`node verifier/run-offline-demo.mjs [target]` 可单独运行诊断引擎与干跑模拟演示。参考解实跑取证见仓库根 `verifier-output.txt`。

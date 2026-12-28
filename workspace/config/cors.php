@@ -1,10 +1,11 @@
 <?php
 
-/** config/cors.php —— CORS 允许来源（诊断契约 D5）。
+/** config/cors.php —— TODO(22097) 故障 D5：CORS 来源配置。
  *
- * 部署排障契约：allowed_origins 必须包含前端发布来源
- * https://photos.yunlan-demo.cn（以及本地开发 http://localhost:5173），
- * 否则浏览器侧全部接口报 CORS 错误。
+ * 现象：allowed_origins 配成 ['*'] 且 supports_credentials=true，
+ * 浏览器拒绝携带凭证的跨域响应（Access-Control-Allow-Origin 不能为 *）。
+ * 修复目标（../task.md D5）：allowed_origins 显式列出前端发布来源
+ * https://photos.yunlan-demo.cn 与本地开发 http://localhost:5173。
  */
 
 return [
@@ -12,10 +13,8 @@ return [
 
     'allowed_methods' => ['*'],
 
-    'allowed_origins' => [
-        'https://photos.yunlan-demo.cn',
-        'http://localhost:5173',
-    ],
+    // TODO(22097): 修复 D5 —— 不得为 ['*']（与 supports_credentials=true 非法组合）。
+    'allowed_origins' => ['*'],
 
     'allowed_origins_patterns' => [],
 
